@@ -1,6 +1,9 @@
 :root {
     --color-btn: #0ab87e;
 }
+html{
+    scroll-behavior:smooth;
+}
 *{
     
     margin: 0;
@@ -11,7 +14,15 @@
 
 }
 
+.container-cabecario {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    
+}
 .cabecario {
+
+    
 
     display: flex;
     justify-content: space-between;
@@ -21,19 +32,24 @@
     
     width: 100%;
     max-width: 1400px;
+    height: 50px;
     margin: 0 auto;
     padding-inline: clamp(10px, 3vw, 30px);
 
     background-color: rgb(200, 255, 0);
     font-size: clamp(10px, 1.5vw, 20px);
     
+    
         img {
 
-        height: 60px;
-        width: auto;
-        border-radius: 25px;
+        height: 40px;
+       
+        border-radius: 10px;
         }
+
+        
 }
+
 .menu {
     box-sizing: border-box;
     nav {
@@ -501,7 +517,12 @@
 
 
 .contato {
+
+
     width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+
     padding: 40px 20px;
     box-sizing: border-box;
     background-color: #cccccc;
@@ -511,7 +532,7 @@
     max-width: 1400px;
     margin: 0 auto;
     text-align: center;
-    box-sizing: border-box;
+    
 }
 
 .card-contato {
@@ -543,14 +564,24 @@
 
 /* CARTÕES */
 .card-contato {
-    flex: 1 1 0;
-    min-width: 0;
-    box-sizing: border-box;
+
+    
 
     display: flex;
     flex-direction: column;
     align-items: center;
 
+    width: 100%;
+    max-width: 1400px;
+    min-height: 80px;
+    margin: 0 auto;
+    padding: 20px clamp(10px, 3vw, 30px);
+
+    flex: 1 1;
+    max-width: 400px;
+    min-width: 0;
+    box-sizing: border-box;
+    
     padding: 30px 20px;
     background-color: #f5f5f5;
     border-radius: 12px;
@@ -588,6 +619,44 @@
     overflow-wrap: anywhere;
 }
 
+.container-whatsapp{
+
+    position: fixed;
+    
+    right: 20px;
+    bottom: 25px;
+    z-index: 10000;
+}
+    
+.whatsapp {    
+    display: flex;
+    align-items: center;  
+    justify-content: center;
+    
+    i{
+
+        font-size: 40px;
+        color: var(--color-btn);
+    
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 60px;
+        height: 60px;
+
+        background-color: #25D366;
+        border-radius: 50%;
+
+        text-decoration: none;
+        
+    }
+
+}
+
 footer {
     width: 100%;
     max-width: 1400px;
@@ -606,13 +675,58 @@ footer {
 footer img {
     display: block;
     width: 120px;
-    height: 40px;
+    height: 80px;
     object-fit: contain;
     margin: 0 auto 15px;
     border-radius: 25px;
 }
 
-footer span {
-    text-align: center;
-    margin: 0 auto 15px;
+
+@media (max-width: 1023px)  {
+    .cabecario{
+        height: auto;
+        min-height: 60px;
+        padding-block: 10px;
+        justify-content: center;
+    }
+    .p-beneficios{
+        flex: 0 1 calc ((100% - 20px)/2);
+    }
+    .aplicacao-seguranca{
+        flex-direction: column;
+    }
+    .imagem-seguranca{
+        height: 450px;
+    }
+
+    .card-empreendedorismo ul li,
+    .cartoes-container {
+        flex: 0 1 clac((100% - 20px)/2);
+        max-width: nome;
+    }
+    
+}
+
+@media (max-width: 767px ) {
+    .cabecario{
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .menu nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .capa {
+        width: 92%;
+    }
+    .p-beneficios,
+    .card-empreendedorismo,
+    .cartoes-container {
+        flex: 1 1 100%;
+        max-width: 100%;
+
+    }
 }
